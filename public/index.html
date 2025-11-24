@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    <header>
+     <h1><i></i> MedTracker</h1>
+     <p>Professional Patient Management System</p>
+     </header>
+        <!-- Add Patient Form -->
+         <div class="card">
+            <h2>Add / Update Patient</h2>
+            <form id="patientForm">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="number" id="age" placeholder="Age" required>
+                <input type="text" id="symptoms" placeholder="Symptoms" required>
+                <input type="text" id="diagnosis" placeholder="Diagnosis" required>
+                <button type="submit">Save Patient</button>
+            </form>
+        </div>
+
+        <!-- Patients List -->
+         <div class="card">
+            <h2>All Patients</h2>
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Symptoms</th>
+                        <th>Diagnosis</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+
+    <footer>
+        &copy; 2025 MedTrack. All Rights Reserved.
+    </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("patientForm");
+        const patientsList = document.getElementById("patientsList");
+
+    
+        function loadPatients() {
+            fetch("/api/patients")
+                .then(res => res.json())
+                .then(data => {
+                    patientsList.innerHTML = "";
+                    data.forEach(p => {
+                        const li = document.createElement("li");
+                        li.textContent = `${p.id}. ${p.name}, Age: ${p.age}, Symptoms: ${p.symptoms}, Diagnosis: ${p.diagnosis}`;
+                        const delBtn = document.createElement("button");
+                        delBtn.textContent = "Delete";
+                        delBtn.onclick = () => {
+                            fetch(`/api/patients/delete/${p.id}`, { method: "DELETE" })
+                                .then(() => loadPatients());
+                        };
+                        li.appendChild(delBtn);
+                        patientsList.appendChild(li);
+                    });
+                });
+        }
+
+        loadPatients();
+
+        // Handle form submit
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            const patient = {
+                name: document.getElementById("name").value,
+                age: document.getElementById("age").value,
+                symptoms: document.getElementById("symptoms").value,
+                diagnosis: document.getElementById("diagnosis").value
+            };
+
+            fetch("/api/patients/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(patient)
+            })
+            .then(res => res.json())
+            .then(() => {
+                form.reset();
+                loadPatients();
+            });
+        });
+    </script>
+</body>
+</html>
+

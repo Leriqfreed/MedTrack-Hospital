@@ -1,0 +1,123 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+header {
+    background-color: #1E90FF;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.form-section, .list-section {
+    background-color: #fff;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.form-section h2, .list-section h2 {
+    margin-bottom: 15px;
+    color: #1E90FF;
+}
+
+#patientForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+#patientForm input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#patientForm button {
+    grid-column: span 2;
+    padding: 12px;
+    background-color: #1E90FF;
+    color: white;
+    border: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#patientForm button:hover {
+    background-color: #0b66c3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background-color: #1E90FF;
+    color: #fff;
+}
+
+table th, table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table button {
+    padding: 6px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table .edit-btn {
+    background-color: #FFA500;
+    color: #fff;
+}
+
+table .edit-btn:hover {
+    background-color: #cc8400;
+}
+
+table .delete-btn {
+    background-color: #FF4500;
+    color: #fff;
+}
+
+table .delete-btn:hover {
+    background-color: #cc3700;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #777;
+}
